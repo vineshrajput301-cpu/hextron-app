@@ -80,11 +80,22 @@ select{width:100%;padding:11px;border-radius:8px;border:1px solid #ddd}
 </div>
 
 </div>
+<div id="reelsPage" style="display:none;max-width:430px;margin:0 auto;background:#000">
+<div style="height:85vh;position:relative">
+<video src="https://www.w3schools.com/html/mov_bbb.mp4" controls loop autoplay style="width:100%;height:100%"></video>
+<div style="position:absolute;bottom:20px;left:12px;color:white"><b>@ayush_100k</b><br>Business se paisa 🔥<br>🎵 HEXTRON Beat</div>
+</div>
+</div>
 
+<div id="chatPage" style="display:none;max-width:430px;margin:0 auto;padding:15px">
+<h2>💬 Chat</h2>
+<div style="border:1px solid #eee;padding:12px;border-radius:10px;margin:15px 0"><b>hextron_official</b><br>Hi bhai! 🔥</div>
+<input placeholder="Message likho..." style="width:100%;padding:12px;border-radius:8px;border:1px solid #ddd">
+</div>
 <div class="bottom">
 <span onclick="showHome()">🏠</span>
-<span onclick="alert('Reels jaldi aa rahe hai!')">🎬</span>
-<span onclick="alert('Chat jaldi aa raha hai!')">💬</span>
+onclick="showReels()"
+onclick="showChat()"
 <span onclick="alert('Search jaldi aa raha hai!')">🔍</span>
 <span onclick="showProfile()">👤</span>
 </div>
@@ -105,6 +116,13 @@ if(n==""||u==""){alert("Naam aur Username daalo!");return;}
 localStorage.setItem("hextron_name",n);
 localStorage.setItem("hextron_user",u);
 showHome();
+}function showReels(){
+document.getElementById("homePage").style.display="none";
+document.getElementById("reelsPage").style.display="block";
+}
+function showChat(){
+document.getElementById("homePage").style.display="none";
+document.getElementById("chatPage").style.display="block";
 }
 function login(){
 let u=localStorage.getItem("hextron_user");
