@@ -2,79 +2,113 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HEXTRON - Instagram Jaisa</title>
+<title>HEXTRON</title>
 <style>
-body{background:#000;color:#fff;font-family:Arial;margin:0;padding-bottom:70px}
-.top{background:#111;padding:12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;position:sticky;top:0}
-.logo{color:red;font-size:22px;font-weight:bold}
-.box{max-width:420px;margin:10px auto;padding:15px}
-input{width:92%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff}
-.btn{width:96%;padding:13px;background:red;color:#fff;border:none;border-radius:10px;font-weight:bold}
-.post{background:#111;border:1px solid #222;border-radius:15px;margin:15px 0;overflow:hidden}
-.post img,.post video{width:100%}
-.post-info{padding:10px;text-align:left}
-.actions{display:flex;gap:15px;font-size:20px;padding:5px 10px}
-.bottom{position:fixed;bottom:0;width:100%;background:#111;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333}
-.bottom a{color:#fff;text-decoration:none;font-size:20px}
-.card{background:#111;padding:15px;border-radius:15px;margin:10px 0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff;padding-bottom:70px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;position:sticky;top:0;background:#fff;z-index:10}
+.top b{font-size:24px;font-family:cursive}
+.top span{font-size:24px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid #eee}
+.story{text-align:center;min-width:70px}
+.circle{width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.circle img,.circle div{width:100%;height:100%;border-radius:50%;background:#eee;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:28px;object-fit:cover}
+.story p{font-size:11px;margin-top:4px}
+.post{border-bottom:1px solid #eee;padding-bottom:10px;margin-top:10px}
+.post-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}
+.post-head b{font-size:14px}
+.post-head span{font-size:12px;color:#888}
+.post img,.post video{width:100%;display:block;background:#000}
+.actions{display:flex;gap:15px;padding:10px 12px;font-size:24px}
+.actions span{cursor:pointer}
+.likes{padding:0 12px;font-weight:bold;font-size:14px}
+.cap{padding:4px 12px;font-size:14px}
+.box{max-width:430px;margin:0 auto;padding:15px}
+input{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:1px solid #ddd;background:#fafafa}
+.btn{width:100%;padding:13px;background:#0095f6;color:#fff;border:none;border-radius:8px;font-weight:bold}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;font-size:26px;max-width:430px;margin:0 auto}
+.card{background:#fafafa;border:1px solid #eee;padding:12px;border-radius:12px;margin:10px}
+select{width:100%;padding:11px;border-radius:8px;border:1px solid #ddd}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">🔥 HEXTRON</div><div>❤️ 💬</div></div>
-<div id="loginPage" class="box">
-<h2>HEXTRON me Welcome 🔥</h2>
-<p>Apni ID Banao - Instagram jaisa</p>
+
+<div id="loginPage" class="box" style="text-align:center;padding-top:60px">
+<h1 style="font-family:cursive;font-size:38px">HEXTRON</h1>
+<p style="color:#888;margin:10px 0">Instagram Jaisa - Apni ID Banao</p>
 <input id="name" placeholder="Full Name">
-<input id="user" placeholder="Username - jaise ayush_100k">
+<input id="user" placeholder="Username">
 <input id="pass" type="password" placeholder="Password">
-<button class="btn" onclick="signup()">ID BANAO / SIGN UP</button>
-<p style="font-size:13px;color:#aaa">Pehle se ID hai? <b style="color:red" onclick="login()">Login Karo</b></p>
+<button class="btn" onclick="signup()">Sign Up</button>
+<p style="margin-top:15px;font-size:13px">Pehle se ID hai? <b style="color:#0095f6" onclick="login()">Log in</b></p>
 </div>
-<div id="homePage" class="box" style="display:none">
-<h3 id="welcome"></h3>
+
+<div id="homePage" style="display:none;max-width:430px;margin:0 auto">
+<div class="top"><b>HEXTRON</b><div><span>❤️</span> <span>💬</span></div></div>
+
+<div class="stories">
+<div class="story"><div class="circle"><div>➕</div></div><p>Your story</p></div>
+<div class="story"><div class="circle"><div>🔥</div></div><p>hextron</p></div>
+<div class="story"><div class="circle"><div>😎</div></div><p id="storyUser">ayush_100k</p></div>
+<div class="story"><div class="circle"><div>🎬</div></div><p>reels</p></div>
+<div class="story"><div class="circle"><div>💰</div></div><p>business</p></div>
+</div>
+
 <div class="card">
-<b>🎵 Song ke saath Reel banao</b><br><br>
+<b>📸 Post banao</b><br><br>
 <input id="caption" placeholder="Caption likho... 🔥">
-<select id="song" style="width:96%;padding:12px;background:#1a1a1a;color:#fff;border-radius:10px">
-<option>🎵 Trending Song - HEXTRON Beat</option>
-<option>🎵 Motivation Song</option>
-<option>🎵 Punjabi Beat</option>
-<option>🎵 Hindi Song</option>
-</select><br><br>
-<button class="btn" onclick="postReel()">📤 POST KARO</button>
+<select id="song"><option>🎵 HEXTRON Beat - Trending</option><option>🎵 Punjabi Beat</option><option>🎵 Motivation Song</option><option>🎵 Hindi Song</option></select><br><br>
+<button class="btn" onclick="postReel()">Post Karo</button>
 </div>
+
 <div id="feed"></div>
+
 <div class="post">
-<div class="post-info"><b>@ayush____100k____</b> • HEXTRON</div>
+<div class="post-head"><div><b id="feedUser">ayush____100k____</b><br><span>HEXTRON • Original audio</span></div><b>...</b></div>
+<img src="https://picsum.photos/500/600?random=1">
+<div class="actions"><span onclick="like(this)">🤍</span><span>💬</span><span>↗️</span></div>
+<div class="likes">1,234 likes</div>
+<div class="cap"><b>ayush____100k____</b> Business se paisa kaise kamaye? 🔥 <br><span style="color:#888">🎵 HEXTRON Beat</span></div>
+</div>
+
+<div class="post">
+<div class="post-head"><div><b>hextron_official</b><br><span>Sponsored</span></div><b>...</b></div>
 <video src="https://www.w3schools.com/html/mov_bbb.mp4" controls loop></video>
-<div class="actions"><span onclick="this.innerText='💖'">❤️</span><span>💬</span><span>↗️</span></div>
-<div class="post-info"><b>ayush____100k____</b> Business se paisa kaise kamaye? 🔥<br>🎵 HEXTRON Beat</div>
+<div class="actions"><span onclick="like(this)">🤍</span><span>💬</span><span>↗️</span></div>
+<div class="likes">5,678 likes</div>
+<div class="cap"><b>hextron_official</b> Nayi Reel aa gayi! 🔥</div>
 </div>
+
 </div>
+
 <div class="bottom">
-<a href="#" onclick="showHome()">🏠</a>
-<a href="#" onclick="alert('Reels Page - videos.html kholo')">🎬</a>
-<a href="#" onclick="alert('Chat jaldi aa raha hai!')">💬</a>
-<a href="#" onclick="showProfile()">👤</a>
+<span onclick="showHome()">🏠</span>
+<span onclick="alert('Reels jaldi aa rahe hai!')">🎬</span>
+<span onclick="alert('Chat jaldi aa raha hai!')">💬</span>
+<span onclick="alert('Search jaldi aa raha hai!')">🔍</span>
+<span onclick="showProfile()">👤</span>
 </div>
-<div id="profilePage" class="box" style="display:none;text-align:center">
-<h2>👤</h2><h2 id="pName">Ayush</h2><p id="pUser">@ayush_100k</p>
-<p><b>0</b> Posts | <b>0</b> Followers | <b>0</b> Following</p>
+
+<div id="profilePage" class="box" style="display:none;text-align:center;padding-top:40px">
+<div style="font-size:70px">👤</div>
+<h2 id="pName">Ayush</h2>
+<p id="pUser" style="color:#888">@ayush_100k</p>
+<p style="margin:12px"><b>0</b> Posts &nbsp; <b>0</b> Followers &nbsp; <b>0</b> Following</p>
 <button class="btn" onclick="showHome()">Wapas Jao</button>
 </div>
+
 <script>
 function signup(){
 let n=document.getElementById("name").value;
 let u=document.getElementById("user").value;
-if(n==""||u==""){alert("Naam aur Username daalo bhai!");return;}
+if(n==""||u==""){alert("Naam aur Username daalo!");return;}
 localStorage.setItem("hextron_name",n);
 localStorage.setItem("hextron_user",u);
-alert("ID Ban Gayi! Welcome "+u+" 🔥");
 showHome();
 }
 function login(){
 let u=localStorage.getItem("hextron_user");
-if(u){alert("Welcome wapas "+u+"!");showHome();}else{alert("Pehle ID banao bhai!");}
+if(u){showHome();}else{alert("Pehle ID banao!");}
 }
 function showHome(){
 document.getElementById("loginPage").style.display="none";
@@ -82,21 +116,23 @@ document.getElementById("profilePage").style.display="none";
 document.getElementById("homePage").style.display="block";
 let n=localStorage.getItem("hextron_name")||"Ayush";
 let u=localStorage.getItem("hextron_user")||"ayush_100k";
-document.getElementById("welcome").innerText="Hi "+n+" 👋";
 document.getElementById("pName").innerText=n;
 document.getElementById("pUser").innerText="@"+u;
+document.getElementById("storyUser").innerText=u;
+document.getElementById("feedUser").innerText=u;
 }
 function showProfile(){
 document.getElementById("homePage").style.display="none";
 document.getElementById("profilePage").style.display="block";
 }
+function like(el){el.innerText=el.innerText=="🤍"?"❤️":"🤍";}
 function postReel(){
 let c=document.getElementById("caption").value;
 let s=document.getElementById("song").value;
 let u=localStorage.getItem("hextron_user")||"ayush_100k";
 let div=document.createElement("div");
 div.className="post";
-div.innerHTML=`<div class="post-info"><b>@${u}</b></div><video src="https://www.w3schools.com/html/mov_bbb.mp4" controls loop></video><div class="post-info"><b>${u}</b> ${c}<br>${s}</div>`;
+div.innerHTML=`<div class="post-head"><div><b>${u}</b><br><span>Just now</span></div><b>...</b></div><img src="https://picsum.photos/500/600?random=${Math.floor(Math.random()*100)}"><div class="actions"><span onclick="like(this)">🤍</span><span>💬</span><span>↗️</span></div><div class="likes">0 likes</div><div class="cap"><b>${u}</b> ${c}<br><span style="color:#888">${s}</span></div>`;
 document.getElementById("feed").prepend(div);
 alert("Post ho gayi! 🔥");
 }
